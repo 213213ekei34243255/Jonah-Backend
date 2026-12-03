@@ -67,6 +67,17 @@ services:
         value: "20"
       - key: MAX_CONCURRENT_FETCHES
         value: "4"
+      # Help & Support reports from Jonah Browser (POST /support/report): e-mailed through Gmail. With FEEDBACK_SMTP_USER and
+      # FEEDBACK_SMTP_PASSWORD already set nothing else is needed; SUPPORT_SMTP_USERNAME / SUPPORT_SMTP_PASSWORD / SUPPORT_TO_EMAIL override them.
+      - key: SUPPORT_SMTP_USERNAME
+        sync: false
+      - key: SUPPORT_SMTP_PASSWORD
+        sync: false
+      - key: SUPPORT_TO_EMAIL
+        sync: false
+      # Reports may carry up to 8 MB of attachments (~11 MB as JSON)
+      - key: MAX_REQUEST_BODY_MB
+        value: "12"
       # Optional: the connection string of a Render Key Value (Redis) instance to share the cache and rate limit across instances.
       - key: REDIS_URL
         sync: false
